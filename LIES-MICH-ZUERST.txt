@@ -1,0 +1,28 @@
+SEMINARRAUM V03 - GITHUB / RENDER TESTSTAND R1
+Stand: 06.12.2026. Anwendung weiterhin 0.3.0 / PROTOTYP V03.
+
+Dies ist ein QUELLCODEPAKET fuer das oeffentliche GitHub-Repository
+https://github.com/spamallrutz-debug/Streamingsoftware_Huber
+NICHT die ZIP-Datei selbst auf GitHub hochladen, sondern ihren entpackten
+Inhalt so, dass package.json und render.yaml direkt im Repository liegen.
+
+Anfaengeranleitung: ANLEITUNG-GITHUB-RENDER.md
+Analyse: ANALYSE-HOSTING.md
+Tarife / Grenzen: HOSTING-KONZEPT.md
+Pruefung: TESTBERICHT-RENDER.md
+
+Keine eigenen .env-Dateien, API-Schluessel oder Passwoerter hochladen.
+Die beiden .env.*.example-Dateien enthalten nur Beispiele und gehoeren dazu.
+node_modules und native Windows-Programme sind absichtlich nicht enthalten.
+Render installiert die festgelegten npm-Abhaengigkeiten aus package-lock.json.
+
+Geplant: ein kostenloser Render-Web-Service plus eigenes kostenloses
+LiveKit-Cloud-Build-Projekt. Kein eigener SFU und kein Tunnel auf Render.
+Der vorgeschaltete Testzugang ist in Produktion zwingend.
+
+34 automatisierte Tests bestanden. Ein echtes Render-Deployment und der
+Medienlauf mit getrennten Geraeten muessen im eigenen Konto noch abgenommen
+werden. Schlafmodus/Neustart beendet weiterhin fluechtige Meetings und Chats.
+
+Lokale Entwicklung ist weiterhin moeglich, siehe README.md.
+Die urspruengliche vollstaendige V03-Windows-Sicherung bleibt separat erhalten.

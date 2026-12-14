@@ -1,0 +1,34 @@
+# Genau ein kostenloser Node-Web-Service. Kein Datenträger, keine Datenbank.
+services:
+  - type: web
+    name: seminarraum-v03-test
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm run check && npm test
+    startCommand: npm start
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 30
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: MAX_PARTICIPANTS
+        value: "50"
+      - key: TEST_ACCESS_USER
+        value: tester
+      - key: TEST_ACCESS_PASSWORD
+        generateValue: true
+      - key: LIVEKIT_API_URL
+        sync: false
+      - key: LIVEKIT_PUBLIC_URL
+        sync: false
+      - key: LIVEKIT_API_KEY
+        sync: false
+      - key: LIVEKIT_API_SECRET
+        sync: false

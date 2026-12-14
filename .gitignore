@@ -6,6 +6,7 @@
 # Zugangsdaten und rechnerbezogene Konfiguration
 .env
 .env.*
+.env*
 *.env
 *.env.*
 !.env.example
@@ -96,6 +97,7 @@ temp/
 
 # Lokale Editor- und Betriebssystemdateien
 .idea/
+.vscode/
 .vs/
 .DS_Store
 Thumbs.db
@@ -104,6 +106,7 @@ Desktop.ini
 *~
 *.swp
 *.swo
+qa/
 
 # Quellcode, public/, Tests, package-lock.json, render.yaml und
 # *.example-Dateien bleiben versionierbar (sofern keine andere Regel greift).

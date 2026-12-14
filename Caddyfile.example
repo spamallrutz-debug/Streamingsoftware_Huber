@@ -1,0 +1,12 @@
+# Datei als Caddyfile auf dem Server ablegen; Domain vorher anpassen.
+# Caddy läuft hier direkt auf dem Host, die Anwendung auf 127.0.0.1:3000.
+meet.example.org {
+    reverse_proxy 127.0.0.1:3000 {
+        flush_interval -1
+    }
+}
+
+# LIVEKIT_PUBLIC_URL=wss://rtc.example.org
+rtc.example.org {
+    reverse_proxy 127.0.0.1:7880
+}

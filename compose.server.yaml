@@ -1,0 +1,21 @@
+# Linux-Server: zuerst livekit.server.yaml aus der Beispieldatei erstellen.
+# Host-Netzwerk ist für diesen Linux-Betriebsmodus vorgesehen.
+services:
+  livekit:
+    image: livekit/livekit-server:v1.13.9
+    command: ["--config", "/etc/livekit.yaml"]
+    volumes:
+      - ./livekit.server.yaml:/etc/livekit.yaml:ro
+    network_mode: host
+    restart: unless-stopped
+  seminarraum:
+    build: .
+    image: seminarraum:0.3.0
+    env_file: .env
+    environment:
+      HOST: "127.0.0.1"
+    network_mode: host
+    depends_on:
+      - livekit
+    restart: unless-stopped
+    init: true

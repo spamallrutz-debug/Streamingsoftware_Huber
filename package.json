@@ -1,0 +1,21 @@
+{
+  "name": "seminarraum-prototyp",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Seminarraum V03: moderierte Videokonferenzen mit adaptiver Fuenfergalerie",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check server.mjs && node --check config.mjs && node --check test-access.mjs && node --check media-service.mjs && node --check public/app.js && node --check public/layout.js && node --check scripts/setup-online.mjs && node --check scripts/start-online.mjs"
+  },
+  "dependencies": {
+    "livekit-client": "2.26.2",
+    "livekit-server-sdk": "2.19.2",
+    "ws": "8.18.3"
+  }
+}

@@ -1,0 +1,17 @@
+test
+node_modules
+runtime
+.env*
+qa
+*.zip
+.git
+README.md
+TESTBERICHT.md
+
+.env.tmp
+MEETING-LINK.txt
+backups
+*.log
+*.key
+*.pem
+.npmrc

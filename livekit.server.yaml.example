@@ -1,0 +1,15 @@
+# Für einen Linux-Server kopieren, IP und Schlüssel anpassen.
+# Dazu LIVEKIT_API_KEY / LIVEKIT_API_SECRET / LIVEKIT_PUBLIC_URL in .env setzen.
+port: 7880
+bind_addresses:
+  - 0.0.0.0
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: true
+room:
+  max_participants: 50
+keys:
+  seminar-key: HIER_EIN_EIGENES_LANGES_SECRET_EINTRAGEN
+logging:
+  level: info
