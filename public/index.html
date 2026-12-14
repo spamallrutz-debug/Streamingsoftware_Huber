@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141720">
+  <meta name="description" content="Seminarraum: Audio, Video, Bildschirmfreigabe und Chat im Browser.">
+  <title>Seminarraum · Gemeinsam im Gespräch</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-4v12l-6-4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol>
+    <symbol id="i-off" viewBox="0 0 24 24"><path d="m3 3 18 18"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4m-4-10 4-4 4 4M12 7v7"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7h-1c-3 0-5-3-7-6L3 13c-1-2 1-3 2-2l3 3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9H4l-2 2V11a9 9 0 0 1 19 0Z"/><path d="M7 9h10M7 13h7"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2-1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" transform="translate(1 1)"/></symbol>
+    <symbol id="i-leave" viewBox="0 0 24 24"><path d="M3 15v-4c5-5 13-5 18 0v4h-5v-3a15 15 0 0 0-8 0v3Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 3 19 9-19 9 4-9-4-9Zm4 9h15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="m14 3 7 7-3 1-4 4-1 4-8-8 4-1 4-4zM8 16l-5 5"/></symbol>
+    <symbol id="i-host" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-remove" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 10h6"/></symbol>
+    <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14"/></symbol>
+  </svg>
+
+  <div id="lobby" class="lobby">
+    <header class="lobby-header">
+      <a class="brand" href="/" aria-label="Seminarraum Startseite"><span class="brand-mark"><svg><use href="#i-camera"/></svg></span>seminarraum<span class="brand-dot">.</span></a>
+      <span class="version-pill">PROTOTYP V03</span>
+    </header>
+    <main class="lobby-main">
+      <section class="intro">
+        <p class="eyebrow">SEMINARRAUM</p>
+        <h1>Raum öffnen<br>oder teilnehmen</h1>
+        <p class="intro-text">Wähle deine Rolle und gib deinen Namen sowie den Raumnamen ein. Kamera und Mikrofon kannst du vor dem Beitritt einstellen.</p>
+        <div class="feature-list"><span><svg><use href="#i-camera"/></svg>Video & Audio</span><span><svg><use href="#i-screen"/></svg>Bildschirm teilen</span><span><svg><use href="#i-hand"/></svg>Hand heben</span><span><svg><use href="#i-chat"/></svg>Gemeinsamer Chat</span></div>
+        
+      </section>
+      <section class="join-card" aria-labelledby="join-heading">
+        <div id="preview" class="preview">
+          <video id="preview-video" autoplay muted playsinline hidden></video>
+          <div id="preview-avatar" class="preview-avatar">DU</div>
+          <span class="preview-caption">Dein Platz im Seminar</span>
+          <div class="preview-tools">
+            <button type="button" id="preview-mic" class="circle-button" aria-label="Mikrofon beim Beitritt einschalten" aria-pressed="false"><svg><use href="#i-mic"/></svg></button>
+            <button type="button" id="preview-camera" class="circle-button" aria-label="Kamera beim Beitritt einschalten" aria-pressed="false"><svg><use href="#i-camera"/></svg></button>
+          </div>
+        </div>
+        <div class="join-content">
+          <h2 id="join-heading">Meeting beitreten</h2>
+          <p>Öffne dein Seminar als Host oder nimm daran teil.</p>
+          <form id="join-form">
+            <label for="entry-role">So möchtest du teilnehmen</label>
+            <select id="entry-role"><option value="host">Als Host starten</option><option value="participant">An einem Raum teilnehmen</option></select>
+            <label for="display-name">Dein Name</label>
+            <input id="display-name" name="name" placeholder="Wie heißt du?" autocomplete="given-name" maxlength="40" required>
+            <label for="room-name">Raumname</label>
+            <input id="room-name" name="room" value="medienlabor" pattern="[a-z0-9][a-z0-9\-]{0,47}" maxlength="48" required aria-describedby="room-hint">
+            <p id="room-hint" class="input-hint">Gleicher Raumname = gleiches Gespräch.</p>
+            <div id="host-code-field"><label for="host-code">Host-Code</label><input id="host-code" type="password" minlength="8" maxlength="100" autocomplete="off" placeholder="Mindestens 8 Zeichen" required><p class="input-hint">Wähle beim ersten Start einen eigenen Code. Er sichert deine Host-Rolle; bitte aufbewahren.</p></div>
+            <button class="primary-button join-button" id="join-button" type="submit"><svg><use href="#i-camera"/></svg>Raum betreten</button>
+          </form>
+          <button type="button" id="test-devices" class="text-button">Kamera & Mikrofon vorher testen</button>
+          <p id="lobby-message" class="lobby-message" role="status">Kamera und Mikrofon werden erst nach deiner Freigabe aktiviert.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="lobby-footer"><span>Auf eurem Server. Für eure Gespräche.</span><span>PROTOTYP V03 · Vorführung mit zehn Personen</span></footer>
+  </div>
+
+  <div id="meeting" class="meeting" hidden>
+    <header class="meeting-header">
+      <a class="brand" href="/" aria-label="Zur Startseite"><span class="brand-mark"><svg><use href="#i-camera"/></svg></span>seminarraum<span class="brand-dot">.</span></a>
+      <div class="room-details"><h1 id="room-title">medienlabor</h1><span id="connection-status" class="connection-status" role="status">Verbindung wird aufgebaut</span></div>
+      <button id="open-settings" class="outline-button" type="button" aria-label="Größen einstellen"><svg><use href="#i-settings"/></svg><span>Ansicht</span></button>
+      <span class="meeting-clock" id="meeting-clock">00:00</span>
+      <button id="copy-link" class="outline-button" type="button"><svg><use href="#i-link"/></svg><span>Einladen</span></button>
+    </header>
+    <div id="meeting-body" class="meeting-body">
+      <main class="stage">
+        <div class="stage-heading"><div><span class="eyebrow">EUER GESPRÄCH</span><h2>Meeting</h2></div><button id="hand-count" class="hand-count" type="button" hidden>Handzeichen</button><span class="participant-pill"><svg><use href="#i-users"/></svg><span id="stage-count">1 Person</span></span></div>
+        <div id="media-warning" class="notice" role="status" hidden></div>
+        <button id="retry-media" class="outline-button retry-media" type="button" hidden>Audio und Video verbinden</button>
+        <button id="enable-playback" class="notice playback-button" type="button" hidden>Hier klicken, um Ton und Video wiederzugeben</button>
+        <div class="focus-heading"><div><span id="focus-label">Hauptfenster</span><span id="media-status" class="media-status">Medien noch nicht verbunden</span></div><button id="clear-pin" class="text-button" type="button" hidden>Fixierung lösen</button></div>
+        <div id="focus-stage" class="focus-stage"></div>
+        <div class="gallery-heading"><div><strong>Galerie</strong><span id="gallery-description" class="gallery-description">Zuletzt Sprechende</span></div><button id="toggle-gallery" class="outline-button" type="button" aria-expanded="true" aria-controls="gallery-section">Galerie ausblenden</button></div>
+        <section id="gallery-section" class="gallery-section" aria-label="Weitere Teilnehmende">
+          <div id="video-grid" class="video-grid"></div>
+          
+        </section>
+        <div id="share-stage" hidden></div>
+        <div id="waiting-note" class="waiting-note"><span class="waiting-icon"><svg><use href="#i-link"/></svg></span><div><strong>Hier ist noch Platz für eure Runde.</strong><p>Teile den Raumlink, damit andere dazukommen können.</p></div><button id="copy-waiting" class="text-button" type="button">Link kopieren</button></div>
+        <p class="stage-footnote">Stecknadel: Hauptfenster wählen. Galerie-Symbol: Person in der Galerie anheften.</p>
+      </main>
+      <aside id="sidebar" class="sidebar" aria-label="Chat und Teilnehmende">
+        <div class="sidebar-tabs" role="tablist" aria-label="Seitenbereich"><button id="chat-tab" class="tab active" role="tab" aria-selected="true" aria-controls="chat-panel">Chat <span id="unread-badge" hidden>0</span></button><button id="people-tab" class="tab" role="tab" aria-selected="false" aria-controls="people-panel" tabindex="-1">Teilnehmende <span id="people-count">1</span></button><button id="close-sidebar" class="icon-button sidebar-close" type="button" aria-label="Seitenbereich schließen"><svg><use href="#i-close"/></svg></button></div>
+        <section id="chat-panel" class="chat-panel" role="tabpanel" aria-labelledby="chat-tab">
+          <div class="chat-info"><svg><use href="#i-chat"/></svg><p>Ein Gedanke, eine Frage?<br>Hier lesen alle im Raum mit.</p></div>
+          <div id="chat-messages" class="chat-messages" role="log" aria-label="Chatnachrichten" aria-live="polite"><div id="chat-empty" class="chat-empty">Euer Gespräch beginnt hier.</div></div>
+          <form id="chat-form" class="chat-form"><label for="chat-input" class="sr-only">Nachricht an den Raum</label><textarea id="chat-input" placeholder="Nachricht an alle …" rows="2" maxlength="2000" required></textarea><div><span>Enter zum Senden · Shift + Enter für Umbruch</span><button id="send-message" class="send-button" type="submit" aria-label="Nachricht senden"><svg><use href="#i-send"/></svg></button></div></form>
+        </section>
+        <section id="people-panel" class="people-panel" role="tabpanel" aria-labelledby="people-tab" hidden><div class="people-intro"><h3>Alle im Raum</h3><p>Handzeichen stehen oben. Deine Ansicht wählst du selbst.</p><button id="mute-all" class="outline-button" type="button" hidden>Alle anderen stummschalten</button></div><ul id="people-list"></ul></section>
+      </aside>
+    </div>
+    <footer class="control-bar">
+      <div class="control-room"><span class="room-icon"><svg><use href="#i-camera"/></svg></span><div><strong id="control-room-name">medienlabor</strong><span>PROTOTYP V03</span></div></div>
+      <div class="call-controls">
+        <button id="toggle-mic" class="control" type="button" aria-pressed="false"><span class="control-icon"><svg><use href="#i-mic"/></svg></span><span>Mikrofon</span></button>
+        <button id="toggle-camera" class="control" type="button" aria-pressed="false"><span class="control-icon"><svg><use href="#i-camera"/></svg></span><span>Kamera</span></button>
+        <span class="control-divider"></span>
+        <button id="toggle-screen" class="control" type="button" aria-pressed="false"><span class="control-icon"><svg><use href="#i-screen"/></svg></span><span>Bildschirm</span></button>
+        <button id="toggle-share-audio" class="control" type="button" aria-pressed="false" hidden><span class="control-icon"><svg><use href="#i-sound"/></svg></span><span>Tab-Ton</span></button>
+        <button id="toggle-hand" class="control" type="button" aria-pressed="false"><span class="control-icon"><svg><use href="#i-hand"/></svg></span><span>Hand heben</span></button>
+        <span class="control-divider"></span>
+        <button id="leave-meeting" class="leave-button" type="button"><svg><use href="#i-leave"/></svg><span>Verlassen</span></button>
+      </div>
+      <button id="toggle-sidebar" class="control chat-toggle" type="button" aria-expanded="true" aria-controls="sidebar"><span class="control-icon"><svg><use href="#i-chat"/></svg></span><span>Chat</span></button>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="invite-dialog"><form method="dialog"><div class="dialog-heading"><h2>Einladungslink</h2><button class="icon-button" aria-label="Schließen"><svg><use href="#i-close"/></svg></button></div><p>Schick diesen Link an deine Gesprächsrunde.</p><label for="invite-url">Raumlink</label><input id="invite-url" readonly><button id="copy-dialog-link" class="primary-button" type="button">Link kopieren</button></form></dialog>
+  <dialog id="prejoin-dialog" aria-labelledby="prejoin-title">
+    <form id="prejoin-form">
+      <h2 id="prejoin-title">Kamera und Mikrofon</h2>
+      <p>Wähle vor dem Beitritt, was du einschalten möchtest. Beides ist zunächst ausgeschaltet.</p>
+      <div class="prejoin-preview"><video id="prejoin-video" autoplay muted playsinline hidden></video><span id="prejoin-placeholder">Kamera ausgeschaltet</span></div>
+      <label class="switch-row"><span>Kamera einschalten</span><input id="prejoin-camera" type="checkbox"></label>
+      <label class="switch-row"><span>Mikrofon einschalten</span><input id="prejoin-audio" type="checkbox"></label>
+      <p id="prejoin-message" class="dialog-message" role="status"></p>
+      <div class="dialog-buttons"><button id="prejoin-cancel" class="outline-button" type="button">Zurück</button><button id="prejoin-enter" class="primary-button" type="submit">Jetzt beitreten</button></div>
+    </form>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title"><form method="dialog">
+    <div class="dialog-heading"><h2 id="settings-title">Deine Ansicht</h2><button class="icon-button" aria-label="Einstellungen schließen"><svg><use href="#i-close"/></svg></button></div>
+    <p>Diese Größen gelten nur für deine eigene Ansicht.</p>
+    <label for="size-gallery">Galeriekacheln <output id="size-gallery-value"></output></label><input id="size-gallery" type="range" min="64" max="180" value="96">
+    <label for="size-panel">Seitenmenü <output id="size-panel-value"></output></label><input id="size-panel" type="range" min="240" max="420" value="280">
+    <label for="size-focus">Hauptfenster <output id="size-focus-value"></output></label><input id="size-focus" type="range" min="220" max="600" value="360">
+    <button id="reset-sizes" class="text-button" type="button">Standardgrößen wiederherstellen</button>
+  </form></dialog>
+</body>
+</html>
