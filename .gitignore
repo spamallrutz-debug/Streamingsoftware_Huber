@@ -1,0 +1,109 @@
+# Streamingsoftware_Huber / Seminarraum V03
+# Gilt fuer Git und GitHub Desktop. Browser-Uploads werden nicht gefiltert.
+# Bereits versionierte Dateien und alte Commits werden nicht rueckwirkend bereinigt.
+# In erlaubte Beispieldateien niemals echte Schluessel oder Passwoerter eintragen.
+
+# Zugangsdaten und rechnerbezogene Konfiguration
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!.env.production.example
+.npmrc
+.netrc
+.git-credentials
+.auth/
+.ssh/
+.aws/
+secrets/
+credentials/
+credentials*.json
+credentials*.txt
+secrets*.json
+secrets*.txt
+ZUGANGSDATEN*.txt
+ZUGANGSDATEN*.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_ed25519
+
+# Persoenliche LiveKit-Serverkonfiguration und temporaere Einladungslinks
+livekit.server.yaml
+livekit.server.yml
+MEETING-LINK.txt
+
+# Installierte Pakete und native Windows-Programme bleiben lokal
+node_modules
+node_modules/
+runtime/
+.npm/
+.cache/
+.pnpm-store/
+
+# Erzeugte Build- und Testergebnisse
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Laufzeitdaten, Protokolle und Sicherungen
+logs/
+*.log
+*.log.*
+*.pid
+*.pid.lock
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.dump
+*.bak
+backup/
+backups/
+tmp/
+temp/
+/data/
+/upload/
+/uploads/
+/recordings/
+/screenshots/
+/work/
+/output/
+
+# Download-Pakete und private Archivkopien
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.tgz
+
+# Lokale Editor- und Betriebssystemdateien
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*~
+*.swp
+*.swo
+
+# Quellcode, public/, Tests, package-lock.json, render.yaml und
+# *.example-Dateien bleiben versionierbar (sofern keine andere Regel greift).
